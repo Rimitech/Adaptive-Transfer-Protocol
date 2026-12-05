@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NETPATH</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="dashboard">
+        <header>
+            <div>
+                <h1>Adaptive Transport <span>Protocol.</span></h1>
+                <p class="subtitle">
+                    Analyse network conditions. Select a protocol.
+                    Transmit a real message.
+                </p>
+            </div>
+        </header>
+
+        <section class="network-grid">
+            <article class="metric">
+                <label>ROUND-TRIP TIME</label>
+                <strong id="latency">— ms</strong>
+            </article>
+            <article class="metric">
+                <label>PACKET LOSS</label>
+                <strong id="loss">— %</strong>
+            </article>
+            <article class="metric">
+                <label>BANDWIDTH ESTIMATE</label>
+                <strong id="bandwidth">— Mbps</strong>
+            </article>
+            <article class="metric">
+                <label>NETWORK LOAD</label>
+                <strong id="load">—</strong>
+            </article>
+        </section>
+
+        <div class="columns">
+            <section class="panel">
+                <p class="eyebrow">01 / CLIENT</p>
+                <h2>Compose transmission</h2>
+
+                <label for="message">Your message</label>
+                <textarea id="message" maxlength="100000"
+                    placeholder="Type the message to send..."></textarea>
+
+                <div class="byte-row">
+                    <span>Payload: <strong id="bytes">0 bytes</strong></span>
+                    <span id="characters">0 characters</span>
+                </div>
+
+                <div class="fields">
+                    <div>
+                        <label for="reliability">Reliability</label>
+                        <select id="reliability">
+                            <option>low</option>
+                            <option>medium</option>
+                            <option selected>high</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="priority">Priority</label>
+                        <select id="priority">
+                            <option>low</option>
+                            <option selected>medium</option>
+                            <option>high</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="sensitivity">Latency sensitivity</label>
+                        <select id="sensitivity">
+                            <option>low</option>
+                            <option selected>medium</option>
+                            <option>high</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="tolerance">Loss tolerance</label>
+                        <div class="range">
+                            <input id="tolerance" type="range"
+                                min="0" max="100" value="1">
+                            <strong id="tolerance-value">1%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="send">Send message & analyse ↗</button>
+                <p class="hint">Actual socket transmission through Python.</p>
+                <p id="error" class="error"></p>
+            </section>
+
+            <section class="panel">
+                <p class="eyebrow">02 / DECISION ENGINE</p>
+                <h2>Protocol suitability</h2>
+                <p class="hint">
+                    Weighted scores from requirements and network conditions.
+                </p>
+
+                <div class="protocol tcp">
+                    <div><b>TCP</b><span>Reliable, ordered stream</span></div>
+                    <strong id="tcp-score">—</strong>
+                </div>
+                <div class="bar"><div id="tcp-bar"></div></div>
+
+                <div class="protocol udp">
+                    <div><b>UDP</b><span>Low-overhead datagrams</span></div>
+                    <strong id="udp-score">—</strong>
+                </div>
+                <div class="bar"><div id="udp-bar"></div></div>
+
+                <div class="selection">
+                    <label>SELECTED PROTOCOL</label>
+                    <h2 id="selected">Awaiting transmission</h2>
+                    <p id="reason">Send a message to run the decision engine.</p>
+                </div>
+            </section>
+        </div>
+
+        <section class="panel results">
+            <p class="eyebrow">03 / RECEIVER</p>
+            <h2>Transmission results</h2>
+            <div class="result-grid">
+                <div><label>BYTES SENT</label><strong id="sent">—</strong></div>
+                <div><label>BYTES RECEIVED</label><strong id="received">—</strong></div>
+                <div><label>DELIVERY</label><strong id="delivery">—</strong></div>
+                <div><label>TIME</label><strong id="time">—</strong></div>
+                <div><label>THROUGHPUT</label><strong id="throughput">—</strong></div>
+                <div><label>PACKET LOSS</label><strong id="measured-loss">—</strong></div>
+            </div>
+
+            <div class="receiver">
+                <div class="receiver-head">
+                    <strong>LOCAL SERVER / RECEIVED MESSAGE</strong>
+                    <span id="server-status">Waiting for data</span>
+                </div>
+                <pre id="received-message">The received message will appear here.</pre>
+                <div class="integrity">
+                    Payload integrity
+                    <strong id="integrity">—</strong>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            NETPATH · CNDC REVIEW 02 · Local-only demonstration
+        </footer>
+    </main>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
